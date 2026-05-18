@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laptop Comparison & Recommendation System</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f7fb;
+    color:#333;
+}
+
+header{
+    background:#0f172a;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+nav{
+    background:#1e293b;
+    padding:15px;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.container{
+    width:95%;
+    margin:auto;
+    padding:20px 0;
+}
+
+.search-filter{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+    margin-bottom:25px;
+}
+
+.search-filter input,
+.search-filter select{
+    padding:10px;
+    margin:10px;
+    width:250px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+.section-title{
+    margin:20px 0;
+    color:#0f172a;
+}
+
+.laptop-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:15px;
+}
+
+.card-content h3{
+    color:#2563eb;
+    margin-bottom:10px;
+}
+
+.card-content p{
+    margin:5px 0;
+}
+
+.rating{
+    color:orange;
+    font-weight:bold;
+}
+
+.button-group{
+    margin-top:15px;
+}
+
+.btn{
+    padding:10px 15px;
+    border:none;
+    border-radius:5px;
+    color:white;
+    cursor:pointer;
+    margin-right:10px;
+}
+
+.buy-btn{
+    background:#16a34a;
+}
+
+.compare-btn{
+    background:#2563eb;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+    background:white;
+}
+
+th,td{
+    border:1px solid #ccc;
+    padding:12px;
+    text-align:center;
+}
+
+th{
+    background:#1e293b;
+    color:white;
+}
+
+.review-card{
+    background:white;
+    padding:15px;
+    margin:10px 0;
+    border-radius:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.admin-panel{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    margin-top:30px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.admin-panel input{
+    padding:10px;
+    margin:10px;
+    width:220px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+footer{
+    background:#0f172a;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:30px;
+}
+
+@media(max-width:768px){
+
+    .search-filter input,
+    .search-filter select,
+    .admin-panel input{
+        width:100%;
+    }
+
+    nav{
+        flex-direction:column;
+        align-items:center;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Laptop Comparison & Recommendation System</h1>
+    <p>Find the Best Laptop According to Your Needs</p>
+</header>
+
+<nav>
+    <a href="#">Home</a>
+    <a href="#">Products</a>
+    <a href="#">Compare</a>
+    <a href="#">Reviews</a>
+    <a href="#">Admin</a>
+    <a href="#">Contact</a>
+</nav>
+
+<div class="container">
+
+<div class="search-filter">
+
+    <h2>Search & Filter</h2>
+
+    <input type="text" id="searchInput"
+    placeholder="Search laptops..."
+    onkeyup="searchLaptop()">
+
+    <select id="purposeFilter" onchange="filterPurpose()">
+        <option value="all">Select Purpose</option>
+        <option value="Gaming">Gaming</option>
+        <option value="Study">Study</option>
+        <option value="Office">Office</option>
+        <option value="Programming">Programming</option>
+    </select>
+  <select>
+        <option>Price Range</option>
+        <option>Below ₹50,000</option>
+        <option>₹50,000 - ₹1,00,000</option>
+        <option>Above ₹1,00,000</option>
+    </select>
+</div>
+
+<h2 class="section-title">Available Laptops</h2>
+
+<div class="laptop-grid" id="laptopGrid">
+
+<!-- Dell -->
+<div class="card" data-purpose="Office">
+
+<img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?q=80&w=1200&auto=format&fit=crop" alt="Dell Laptop">
+
+<div class="card-content">
+
+<h3>Dell Inspiron 15</h3>
+
+<p><b>Price:</b> ₹65,000</p>
+<p><b>Processor:</b> Intel i5</p>
+<p><b>RAM:</b> 16GB</p>
+<p><b>Storage:</b> 512GB SSD</p>
+<p><b>Purpose:</b> Office</p>
+<p><b>User Feedback:</b> Excellent Performance</p>
+<p class="rating">⭐ 4.5/5</p>
+<p><b>Recently Sold:</b> 320</p>
+<p><b>Preferred Age Group:</b> Adults</p>
+
+<div class="button-group">
+<button class="btn buy-btn">Buy Now</button>
+<button class="btn compare-btn">Compare</button>
+</div>
+
+</div>
+</div>
+
+<!-- Apple -->
+<div class="card" data-purpose="Programming">
+
+<img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?q=80&w=1200&auto=format&fit=crop" alt="Apple MacBook">
+
+<div class="card-content">
+
+<h3>Apple MacBook Air M2</h3>
+
+<p><b>Price:</b> ₹1,20,000</p>
+<p><b>Processor:</b> Apple M2</p>
+<p><b>RAM:</b> 8GB</p>
+<p><b>Storage:</b> 256GB SSD</p>
+<p><b>Purpose:</b> Programming</p>
+<p><b>User Feedback:</b> Premium Quality</p>
+<p class="rating">⭐ 4.8/5</p>
+<p><b>Recently Sold:</b> 510</p>
+<p><b>Preferred Age Group:</b> Professionals</p>
+
+<div class="button-group">
+<button class="btn buy-btn">Buy Now</button>
+<button class="btn compare-btn">Compare</button>
+</div>
+
+</div>
+</div>
+
+<!-- HP -->
+<div class="card" data-purpose="Gaming">
+
+<img src="https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?q=80&w=1200&auto=format&fit=crop" alt="HP Laptop">
+
+<div class="card-content">
+
+<h3>HP Pavilion Gaming</h3>
+
+<p><b>Price:</b> ₹85,000</p>
+<p><b>Processor:</b> Ryzen 7</p>
+<p><b>RAM:</b> 16GB</p>
+<p><b>Storage:</b> 1TB SSD</p>
+<p><b>Purpose:</b> Gaming</p>
+<p><b>User Feedback:</b> Best for Gamers</p>
+<p class="rating">⭐ 4.7/5</p>
+<p><b>Recently Sold:</b> 450</p>
+<p><b>Preferred Age Group:</b> Youth</p>
+
+<div class="button-group">
+<button class="btn buy-btn">Buy Now</button>
+<button class="btn compare-btn">Compare</button>
+</div>
+
+</div>
+</div>
+
+<!-- Lenovo -->
+<div class="card" data-purpose="Study">
+
+<img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop" alt="Lenovo Laptop">
+
+<div class="card-content">
+
+<h3>Lenovo IdeaPad</h3>
+
+<p><b>Price:</b> ₹55,000</p>
+<p><b>Processor:</b> Intel i3</p>
+<p><b>RAM:</b> 8GB</p>
+<p><b>Storage:</b> 512GB SSD</p>
+<p><b>Purpose:</b> Study</p>
+<p><b>User Feedback:</b> Budget Friendly</p>
+<p class="rating">⭐ 4.3/5</p>
+<p><b>Recently Sold:</b> 280</p>
+<p><b>Preferred Age Group:</b> Students</p>
+
+<div class="button-group">
+<button class="btn buy-btn">Buy Now</button>
+<button class="btn compare-btn">Compare</button>
+</div>
+
+</div>
+</div>
+
+</div>
+
+<!-- Comparison Table -->
+
+<h2 class="section-title">Laptop Comparison Table</h2>
+
+<table>
+
+<tr>
+<th>Brand</th>
+<th>Processor</th>
+<th>RAM</th>
+<th>Storage</th>
+<th>Purpose</th>
+<th>Price</th>
+<th>Rating</th>
+</tr>
+
+<tr>
+<td>Dell Inspiron 15</td>
+<td>Intel i5</td>
+<td>16GB</td>
+<td>512GB SSD</td>
+<td>Office</td>
+<td>₹65,000</td>
+<td>4.5</td>
+</tr>
+
+<tr>
+<td>Apple MacBook Air M2</td>
+<td>Apple M2</td>
+<td>8GB</td>
+<td>256GB SSD</td>
+<td>Programming</td>
+<td>₹1,20,000</td>
+<td>4.8</td>
+</tr>
+
+<tr>
+<td>HP Pavilion Gaming</td>
+<td>Ryzen 7</td>
+<td>16GB</td>
+<td>1TB SSD</td>
+<td>Gaming</td>
+<td>₹85,000</td>
+<td>4.7</td>
+</tr>
+
+<tr>
+<td>Lenovo IdeaPad</td>
+<td>Intel i3</td>
+<td>8GB</td>
+<td>512GB SSD</td>
+<td>Study</td>
+<td>₹55,000</td>
+<td>4.3</td>
+</tr>
+
+</table>
+
+<!-- Reviews -->
+
+<h2 class="section-title">Customer Reviews</h2>
+
+<div class="review-card">
+<h4>Rahul Kumar</h4>
+<p>"Excellent comparison website for students and gamers."</p>
+</div>
+
+<div class="review-card">
+<h4>Priya Sharma</h4>
+<p>"Easy to compare specifications and prices."</p>
+</div>
+
+<div class="review-card">
+<h4>Arun S</h4>
+<p>"Responsive design and updated laptop details."</p>
+</div>
+
+<!-- Admin Panel -->
+
+<div class="admin-panel">
+
+<h2>Add Laptop</h2>
+
+<input type="text" id="name" placeholder="Laptop Name">
+<input type="text" id="brand" placeholder="Brand">
+<input type="text" id="processor" placeholder="Processor">
+<input type="text" id="ram" placeholder="RAM">
+<input type="text" id="storage" placeholder="Storage">
+<input type="text" id="price" placeholder="Price">
+<input type="text" id="purpose" placeholder="Purpose">
+<input type="text" id="rating" placeholder="Rating">
+<input type="text" id="sold" placeholder="Recently Sold">
+<input type="text" id="age" placeholder="Age Group">
+<input type="text" id="feedback" placeholder="User Feedback">
+
+<button class="btn compare-btn" onclick="addProduct()">
+Add Laptop
+</button>
+
+</div>
+
+</div>
+
+<footer>
+
+<p>© 2026 Laptop Recommendation System</p>
+<p>Email: support@laptopsystem.com</p>
+
+</footer>
+
+<script>
+
+function searchLaptop(){
+
+let input =
+document.getElementById("searchInput")
+.value.toLowerCase();
+
+let cards =
+document.querySelectorAll(".card");
+
+cards.forEach(card => {
+
+let text =
+card.innerText.toLowerCase();
+
+if(text.includes(input)){
+card.style.display="block";
+}
+else{
+card.style.display="none";
+}
+
+});
+
+}
+
+function filterPurpose(){
+
+let filter =
+document.getElementById("purposeFilter").value;
+
+let cards =
+document.querySelectorAll(".card");
+
+cards.forEach(card => {
+
+if(filter==="all" ||
+card.getAttribute("data-purpose")===filter){
+
+card.style.display="block";
+
+}
+else{
+
+card.style.display="none";
+
+}
+
+});
+
+}
+
+function addProduct(){
+
+let name =
+document.getElementById("name").value;
+
+let brand =
+document.getElementById("brand").value;
+
+let processor =
+document.getElementById("processor").value;
+
+let ram =
+document.getElementById("ram").value;
+
+let storage =
+document.getElementById("storage").value;
+
+let price =
+document.getElementById("price").value;
+
+let purpose =
+document.getElementById("purpose").value;
+
+let rating =
+document.getElementById("rating").value;
+
+let sold =
+document.getElementById("sold").value;
+
+let age =
+document.getElementById("age").value;
+
+let feedback =
+document.getElementById("feedback").value;
+
+if(name==="" || brand==="" || price===""){
+alert("Please fill required fields");
+return;
+}
+
+let card =
+document.createElement("div");
+
+card.classList.add("card");
+
+card.setAttribute("data-purpose",purpose);
+
+card.innerHTML = `
+
+<img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?q=80&w=1200&auto=format&fit=crop" alt="Laptop">
+
+<div class="card-content">
+
+<h3>${brand} ${name}</h3>
+
+<p><b>Price:</b> ${price}</p>
+<p><b>Processor:</b> ${processor}</p>
+<p><b>RAM:</b> ${ram}</p>
+<p><b>Storage:</b> ${storage}</p>
+<p><b>Purpose:</b> ${purpose}</p>
+<p><b>User Feedback:</b> ${feedback}</p>
+<p class="rating">⭐ ${rating}/5</p>
+<p><b>Recently Sold:</b> ${sold}</p>
+<p><b>Preferred Age Group:</b> ${age}</p>
+
+<div class="button-group">
+
+<button class="btn buy-btn">
+Buy Now
+</button>
+
+<button class="btn compare-btn">
+Compare
+</button>
+
+</div>
+
+</div>
+`;
+
+document.getElementById("laptopGrid")
+.appendChild(card);
+
+alert("Laptop Added Successfully");
+
+document.querySelectorAll(".admin-panel input")
+.forEach(input => input.value="");
+
+}
+
+</script>
+
+</body>
+</html>
